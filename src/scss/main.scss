@@ -1,10 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@import "lenis";
-@import "base";
-@import "noise";
-@import "typo";
-@import "header";
-@import "home";
+@use "base";
+@use "noise";
+@use "typo";
+@use "header";
+@use "home";
