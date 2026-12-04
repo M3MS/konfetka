@@ -51,17 +51,17 @@ Vite configuration currently defines only the alias. There are no custom server,
 
 ### Sass, Tailwind, and PostCSS
 
-`src/scss/main.scss` loads the Sass partials and includes Tailwind's base, components, and utilities layers. Add shared or section styles to the appropriate partial and load new partials from this entry point.
+`src/js/main.js` imports `src/css/tailwind.css` for Tailwind v4 and `src/scss/main.scss` for the Sass partials. Add shared or section styles to the appropriate partial and load new partials from the Sass entry point.
 
-`tailwind.config.cjs` scans `index.html` and `src/**/*.{js,ts,jsx,tsx}` for utility classes. It defines:
+Tailwind v4 detects project source files automatically. Theme tokens live in `src/css/tailwind.css`:
 
-- `font-sans`: Beatrice, then Verdana and sans-serif.
-- `font-serif`: Arsenica, then Georgia and serif.
-- A `2xl` container width of `1700px`.
+- `--font-sans`: Beatrice, then sans-serif.
+- `--font-serif`: Arsenica, then serif.
+- `--breakpoint-2xl`: `106.25rem` (`1700px`), used by the `2xl` variant and container width.
 
 Font files live in `src/assets/fonts/`, with `@font-face` declarations in `src/scss/_typo.scss`.
 
-`postcss.config.cjs` enables `postcss-import`, Tailwind CSS, and Autoprefixer. A `.sassrc` file declares `node_modules` as an include path, but `vite.config.js` does not explicitly load it; do not assume it configures Vite's Sass processing.
+Vite uses `@tailwindcss/vite`, and `postcss.config.cjs` also enables `@tailwindcss/postcss`. A `.sassrc` file declares `node_modules` as an include path, but `vite.config.js` does not explicitly load it; do not assume it configures Vite's Sass processing.
 
 ### Registry and runtime dependencies
 
